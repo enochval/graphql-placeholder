@@ -12,6 +12,7 @@ import { TodosModule } from './modules/todos/todos.module';
 import { JsonplaceholderModule } from './common/services/jsonplaceholder/jsonplaceholder.module';
 import configuration from './config/configuration';
 import { graphqlMiddleware } from './common/middlewares/graphql.middleware';
+import { MetricsMiddleware } from './common/middlewares/metrics.middleware';
 
 @Module({
   imports: [
@@ -43,5 +44,9 @@ export class AppModule {
     consumer
       .apply(graphqlMiddleware)
       .forRoutes('graphql')
+
+    consumer
+      .apply(MetricsMiddleware)
+      .forRoutes("*")
   }
 }
